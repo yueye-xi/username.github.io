@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>圣诞 KFC 疯四语录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #1a1a2e;
+            overflow: hidden;
+        }
+        /* 动态雪花背景 */
+        .snowflake {
+            position: absolute;
+            background-color: #fff;
+            border-radius: 50%;
+            opacity: 0.8;
+            pointer-events: none;
+            animation: snowfall linear infinite;
+        }
+        @keyframes snowfall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        .container {
+            background-color: rgba(255, 255, 255, 0.9);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 30px rgba(255, 0, 0, 0.3);
+            text-align: center;
+            max-width: 500px;
+            width: 100%;
+            z-index: 10;
+            position: relative;
+        }
+        h1 {
+            color: #d81f26;
+            margin-bottom: 20px;
+            font-size: 24px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .quote {
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333333;
+            margin: 20px 0;
+            padding: 15px;
+            border-left: 4px solid #d81f26;
+            background-color: #fef7fb;
+            border-radius: 0 8px 8px 0;
+        }
+        button {
+            background-color: #d81f26;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin: 5px;
+        }
+        button:hover {
+            background-color: #b4161b;
+            transform: scale(1.05);
+        }
+        .footer {
+            margin-top: 20px;
+            color: #666666;
+            font-size: 14px;
+        }
+        #bgm {
+            display: none;
+        }
+        .audio-control {
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎄 疯狂圣诞节v我50 🎄</h1>
+        <div class="quote" id="quoteDisplay">
+            圣诞铃铛叮当响，平安好运把你绕，烦恼忧愁全跑掉，幸福快乐来拥抱，v我50
+        </div>
+        <button onclick="getRandomQuote()">换一条语录</button>
+        <div class="audio-control">
+            <audio id="bgm" loop preload="auto">
+                <source src="https://music.163.com/song/media/outer/url?id=1879123456.mp3" type="audio/mpeg">
+                你的浏览器不支持音频播放
+            
+            <button onclick="toggleAudio()">播放BGM</button>
+            <button onclick="adjustVolume(0.2)">调小音量</button>
+            <button onclick="adjustVolume(0.8)">调大音量</button>
+        </div>
+        <div class="footer">🍗 圣诞快乐，炸鸡配雪，快乐加倍 🍗</div>
+    </div>
+
+    <script>
+        // 圣诞祝福语录库（每条末尾带v我50）
+        const quotes = [
+            "圣诞铃铛叮当响，平安好运把你绕，烦恼忧愁全跑掉，幸福快乐来拥抱，v我50",
+            "雪花飘洒圣诞到，彩灯闪烁欢声笑，礼物成堆好运罩，温馨浪漫乐逍遥，v我50",
+            "圣诞树上挂满爱，圣诞袜里藏满彩，圣诞钟声传心怀，健康平安永常在，v我50",
+            "驯鹿哒哒踏雪来，圣诞祝福送满怀，愿你日子甜如蜜，事业高升展宏图，v我50",
+            "平安夜里祈平安，圣诞佳节盼团圆，温馨问候暖心间，幸福美满岁岁年，v我50"
+        ];
+
+        // 随机切换语录
+        function getRandomQuote() {
+            const randomIndex = Math.floor(Math.random() * quotes.length);
+            document.getElementById("quoteDisplay").textContent = quotes[randomIndex];
+        }
+
+        // BGM控制
+        const audio = document.getElementById("bgm");
+        audio.volume = 0.5;
+        function toggleAudio() {
+            if (audio.paused) {
+                audio.play();
+                event.target.textContent = "暂停BGM";
+            } else {
+                audio.pause();
+                event.target.textContent = "播放BGM";
+            }
+        }
+        function adjustVolume(level) {
+            audio.volume = level;
+        }
+
+        // 生成动态雪花
+        function createSnowflakes() {
+            const snowCount = 100;
+            const body = document.body;
+            for (let i = 0; i < snowCount; i++) {
+                const snowflake = document.createElement("div");
+                snowflake.classList.add("snowflake");
+                
+                // 随机雪花大小、位置、动画时长
+                const size = Math.random() * 5 + 2;
+                snowflake.style.width = `${size}px`;
+                snowflake.style.height = `${size}px`;
+                snowflake.style.left = `${Math.random() * 100}vw`;
+                snowflake.style.top = `${Math.random() * -100}px`;
+                snowflake.style.animationDuration = `${Math.random() * 10 + 5}s`;
+                snowflake.style.animationDelay = `${Math.random() * 5}s`;
+
+                body.appendChild(snowflake);
+            }
+        }
+
+        // 页面加载执行
+        window.onload = function() {
+            createSnowflakes();
+            audio.play().catch(err => {
+                console.log("需点击播放按钮后才能播放音乐");
+            });
+        }
+    </script>
+</body>
+</html>
